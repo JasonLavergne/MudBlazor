@@ -11,11 +11,9 @@
         <MudText Typo="Typo.h6">MudBlazor</MudText>
     </MudAppBar>
     <MudDrawer @bind-Open="_drawerOpen"
-               ClipMode="DrawerClipMode.Always"
+               ClipMode="DrawerClipMode.Never"
                Elevation="2"
-               Variant="DrawerVariant.Mini"
-               OpenMiniOnHover="true"
-               Breakpoint="Breakpoint.None">
+               Variant="DrawerVariant.Mini">
         <MudDrawerHeader Class="pa-4">
             <MudStack Row="true" AlignItems="AlignItems.Center">
                 <MudAvatar Size="Size.Small" Color="Color.Primary">
