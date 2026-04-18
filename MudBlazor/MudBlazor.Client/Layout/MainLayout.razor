@@ -21,7 +21,10 @@
                 </MudAvatar>
                 @if (_drawerOpen)
                 {
-                    <MudText Typo="Typo.body1">Analytical Studio</MudText>
+                    <MudStack Spacing="0">
+                        <MudText Typo="Typo.body1">Analytical Studio</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">v0.1.0</MudText>
+                    </MudStack>
                 }
             </MudStack>
         </MudDrawerHeader>
