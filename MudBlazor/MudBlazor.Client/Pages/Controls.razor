@@ -1,0 +1,342 @@
+@page "/controls"
+@using Microsoft.AspNetCore.Components.Forms
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<PageTitle>Controls</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">MudBlazor controls</MudText>
+<MudText Typo="Typo.body1" Class="mb-4">
+    A compact gallery of common components for quick visual reference.
+</MudText>
+
+<MudExpansionPanels MultiExpansion="true" Class="mb-4">
+    <MudExpansionPanel Text="Typography, layout, and surfaces">
+        <MudGrid Spacing="3">
+            <MudItem xs="12" md="6">
+                <MudPaper Class="pa-4" Elevation="2">
+                    <MudText Typo="Typo.overline">Typography</MudText>
+                    <MudText Typo="Typo.h5">Heading five</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">Secondary body text.</MudText>
+                    <MudDivider Class="my-3" />
+                    <MudHighlighter Text="Highlight this word in a sentence." HighlightedText="word" />
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudPaper Class="pa-4" Elevation="2">
+                    <MudText Typo="Typo.overline">Stack & spacer</MudText>
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                        <MudAvatar Color="Color.Primary">MB</MudAvatar>
+                        <MudText Typo="Typo.subtitle1">MudBlazor</MudText>
+                        <MudSpacer />
+                        <MudChip T="string" Color="Color.Primary" Variant="Variant.Filled" Text="Primary" />
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Buttons, chips, and badges" Expanded="true">
+        <MudStack Spacing="3">
+            <MudStack Row="true" Wrap="Wrap.Wrap" Spacing="2" AlignItems="AlignItems.Center">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary">Filled</MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Secondary">Outlined</MudButton>
+                <MudButton Variant="Variant.Text" Color="Color.Tertiary">Text</MudButton>
+                <MudButton Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Save">With icon</MudButton>
+                <MudIconButton Icon="@Icons.Material.Filled.Favorite" Color="Color.Error" aria-label="Favorite" />
+                <MudFab Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" aria-label="Add" />
+                <MudToggleIconButton @bind-Toggled="_favorite"
+                                     Icon="@Icons.Material.Filled.FavoriteBorder"
+                                     ToggledIcon="@Icons.Material.Filled.Favorite"
+                                     Color="Color.Default"
+                                     ToggledColor="Color.Error"
+                                     aria-label="Toggle favorite" />
+            </MudStack>
+            <MudButtonGroup Color="Color.Primary" Variant="Variant.Outlined" OverrideStyles="false">
+                <MudButton>One</MudButton>
+                <MudButton>Two</MudButton>
+                <MudButton>Three</MudButton>
+            </MudButtonGroup>
+            <MudStack Row="true" Wrap="Wrap.Wrap" Spacing="2" AlignItems="AlignItems.Center">
+                <MudBadge Content="3" Color="Color.Primary" Overlap="true">
+                    <MudIcon Icon="@Icons.Material.Filled.Notifications" />
+                </MudBadge>
+                <MudBadge Dot="true" Color="Color.Success" Overlap="true">
+                    <MudIcon Icon="@Icons.Material.Filled.Mail" />
+                </MudBadge>
+                <MudChip T="string" Text="Default" />
+                <MudChip T="string" Text="Outlined" Variant="Variant.Outlined" Color="Color.Primary" />
+                <MudChip T="string" Text="Closable" OnClose="@(() => Snackbar.Add("Chip closed", Severity.Info))" />
+            </MudStack>
+        </MudStack>
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Form inputs">
+        <MudGrid Spacing="3">
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_text" Label="Text field" Variant="Variant.Outlined" Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Search" />
+                <MudNumericField @bind-Value="_number" Class="mt-3" Label="Numeric field" Variant="Variant.Outlined" Min="0" Max="100" />
+                <MudSelect T="string" @bind-Value="_fruit" Class="mt-3" Label="Select" Variant="Variant.Outlined" AnchorOrigin="Origin.BottomCenter">
+                    @foreach (var fruit in _fruits)
+                    {
+                        <MudSelectItem Value="@fruit">@fruit</MudSelectItem>
+                    }
+                </MudSelect>
+                <MudAutocomplete T="string"
+                                 @bind-Value="_autocompleteFruit"
+                                 Label="Autocomplete"
+                                 Variant="Variant.Outlined"
+                                 SearchFunc="@SearchFruits"
+                                 ResetValueOnEmptyText="true"
+                                 CoerceText="true" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudCheckBox @bind-Value="_check" Label="Checkbox" Color="Color.Primary" />
+                <MudSwitch @bind-Value="_switch" Class="mt-2" Label="Switch" Color="Color.Primary" />
+                <MudRadioGroup T="string" @bind-Value="_radio" Class="mt-2">
+                    <MudRadio Value="@("A")" Color="Color.Primary">Option A</MudRadio>
+                    <MudRadio Value="@("B")" Color="Color.Primary">Option B</MudRadio>
+                </MudRadioGroup>
+                <MudSlider T="int" @bind-Value="_slider" Class="mt-3" Min="0" Max="100" Step="5" ValueLabel="true" />
+                <MudRating @bind-SelectedValue="_rating" Class="mt-2" />
+                <MudDatePicker @bind-Date="_date" Class="mt-3" Label="Date picker" Variant="Variant.Outlined" />
+                <MudTimePicker @bind-Time="_time" Class="mt-3" Label="Time picker" Variant="Variant.Outlined" />
+            </MudItem>
+        </MudGrid>
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Toggle group & file upload">
+        <MudToggleGroup T="string"
+                        Values="_toggleValues"
+                        ValuesChanged="@OnToggleValuesChanged"
+                        SelectionMode="SelectionMode.MultiSelection"
+                        Color="Color.Primary"
+                        Style="width: fit-content;">
+            <MudToggleItem Value="@("Bold")" Text="Bold" />
+            <MudToggleItem Value="@("Italic")" Text="Italic" />
+            <MudToggleItem Value="@("Underline")" Text="Underline" />
+        </MudToggleGroup>
+        <MudFileUpload T="IBrowserFile" Accept=".png,.jpg" Class="mt-3" OnFilesChanged="@OnFilesChanged">
+            <CustomContent Context="upload">
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.CloudUpload"
+                           OnClick="@upload.OpenFilePickerAsync">
+                    Upload images
+                </MudButton>
+            </CustomContent>
+        </MudFileUpload>
+        @if (!string.IsNullOrEmpty(_uploadNote))
+        {
+            <MudText Typo="Typo.caption" Class="mt-2">@_uploadNote</MudText>
+        }
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Feedback & progress">
+        <MudStack Spacing="3">
+            <MudAlert Severity="Severity.Info" Variant="Variant.Filled">Information alert</MudAlert>
+            <MudAlert Severity="Severity.Success" Variant="Variant.Outlined">Success alert</MudAlert>
+            <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+            <MudProgressCircular Color="Color.Secondary" Indeterminate="true" Class="mt-2" />
+            <MudSkeleton Height="42px" Width="100%" Class="mt-2" />
+            <MudStack Row="true" Spacing="2" Class="mt-2">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@ShowSnackbar">Show snackbar</MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="@ShowMessageBox">Show message box</MudButton>
+            </MudStack>
+        </MudStack>
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Tabs, breadcrumbs, menu, and link">
+        <MudBreadcrumbs Items="_crumbs" Class="mb-3" />
+        <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" panel-class="pa-4">
+            <MudTabPanel Text="First">
+                <MudText Typo="Typo.body1">Content for the first tab.</MudText>
+            </MudTabPanel>
+            <MudTabPanel Text="Second">
+                <MudText Typo="Typo.body1">Content for the second tab.</MudText>
+            </MudTabPanel>
+        </MudTabs>
+        <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center" Class="mt-4">
+            <MudMenu Label="Open menu" Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ArrowDropDown">
+                <MudMenuItem OnClick="@(() => Snackbar.Add("Profile", Severity.Info))">Profile</MudMenuItem>
+                <MudMenuItem OnClick="@(() => Snackbar.Add("Settings", Severity.Info))">Settings</MudMenuItem>
+                <MudDivider />
+                <MudMenuItem OnClick="@(() => Snackbar.Add("Logout", Severity.Info))">Logout</MudMenuItem>
+            </MudMenu>
+            <MudTooltip Text="Tooltip text">
+                <MudButton Variant="Variant.Text">Hover me</MudButton>
+            </MudTooltip>
+            <MudLink Href="https://mudblazor.com" Target="_blank">MudBlazor docs</MudLink>
+        </MudStack>
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Lists, table, and pagination">
+        <MudPaper Class="pa-2 mb-3" Elevation="0" Outlined="true">
+            <MudList T="string" clickable="true">
+                <MudListItem Text="Inbox" Icon="@Icons.Material.Filled.Inbox" />
+                <MudListItem Text="Drafts" Icon="@Icons.Material.Filled.Drafts" />
+                <MudListItem Text="Trash" Icon="@Icons.Material.Filled.Delete" />
+            </MudList>
+        </MudPaper>
+        <MudSimpleTable Hover="true" Dense="true" Bordered="true" Class="mb-3">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in _people)
+                {
+                    <tr>
+                        <td>@row.Name</td>
+                        <td>@row.Role</td>
+                    </tr>
+                }
+            </tbody>
+        </MudSimpleTable>
+        <MudTable Items="_people" Hover="true" Dense="true" Breakpoint="Breakpoint.Sm">
+            <HeaderContent>
+                <MudTh>Name</MudTh>
+                <MudTh>Role</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Name">@context.Name</MudTd>
+                <MudTd DataLabel="Role">@context.Role</MudTd>
+            </RowTemplate>
+        </MudTable>
+        <MudPagination Class="mt-3" @bind-Selected="_page" Count="5" />
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Card, toolbar, collapse, and image">
+        <MudCard Class="mb-3">
+            <MudCardHeader>
+                <CardHeaderAvatar>
+                    <MudAvatar Color="Color.Primary">C</MudAvatar>
+                </CardHeaderAvatar>
+                <CardHeaderContent>
+                    <MudText Typo="Typo.h6">Card title</MudText>
+                    <MudText Typo="Typo.body2">Supporting text</MudText>
+                </CardHeaderContent>
+                <CardHeaderActions>
+                    <MudIconButton Icon="@Icons.Material.Filled.MoreVert" aria-label="More" />
+                </CardHeaderActions>
+            </MudCardHeader>
+            <MudCardMedia Image="https://mudblazor.com/images/mudblazor_logo.png" Height="120" />
+            <MudCardContent>
+                <MudText Typo="Typo.body2">Card content with media and actions.</MudText>
+            </MudCardContent>
+            <MudCardActions>
+                <MudButton Variant="Variant.Text" Color="Color.Primary">Learn more</MudButton>
+            </MudCardActions>
+        </MudCard>
+        <MudToolBar Dense="true" Class="mb-2">
+            <MudIconButton Icon="@Icons.Material.Filled.Menu" aria-label="Menu" />
+            <MudText Typo="Typo.subtitle1">Toolbar</MudText>
+            <MudSpacer />
+            <MudIconButton Icon="@Icons.Material.Filled.Search" aria-label="Search" />
+        </MudToolBar>
+        <MudButton Variant="Variant.Outlined" OnClick="@(() => _collapseOpen = !_collapseOpen)" Class="mb-2">
+            Toggle collapse
+        </MudButton>
+        <MudCollapse Expanded="_collapseOpen">
+            <MudPaper Class="pa-3" Elevation="0" Outlined="true">
+                <MudText Typo="Typo.body2">Collapsed content goes here.</MudText>
+            </MudPaper>
+        </MudCollapse>
+    </MudExpansionPanel>
+
+    <MudExpansionPanel Text="Stepper & tree view">
+        <MudStepper @bind-ActiveIndex="_activeIndex" NonLinear="true" Class="mb-4">
+            <MudStep Title="Start">
+                <MudText Typo="Typo.body2">First step content.</MudText>
+            </MudStep>
+            <MudStep Title="Details">
+                <MudText Typo="Typo.body2">Second step content.</MudText>
+            </MudStep>
+            <MudStep Title="Review">
+                <MudText Typo="Typo.body2">Final step content.</MudText>
+            </MudStep>
+        </MudStepper>
+        <MudTreeView T="string" Hover="true" Dense="true" ExpandOnClick="true" SelectedValueChanged="@OnTreeSelect">
+            <MudTreeViewItem Text="Documents" Value="@("docs")">
+                <MudTreeViewItem Text="Guide.pdf" Value="@("guide")" />
+                <MudTreeViewItem Text="Notes.txt" Value="@("notes")" />
+            </MudTreeViewItem>
+            <MudTreeViewItem Text="Pictures" Value="@("pics")">
+                <MudTreeViewItem Text="Vacation" Value="@("vacation")" />
+            </MudTreeViewItem>
+        </MudTreeView>
+    </MudExpansionPanel>
+</MudExpansionPanels>
+
+@code {
+    private bool _favorite;
+    private string _text = "Sample text";
+    private int _number = 42;
+    private string _fruit = "Apple";
+    private readonly string[] _fruits = ["Apple", "Banana", "Orange", "Mango", "Pear"];
+    private string? _autocompleteFruit = "Apple";
+    private bool _check = true;
+    private bool _switch;
+    private string _radio = "A";
+    private int _slider = 40;
+    private int _rating = 3;
+    private DateTime? _date = DateTime.Today;
+    private TimeSpan? _time = DateTime.Now.TimeOfDay;
+    private IEnumerable<string>? _toggleValues = new HashSet<string> { "Bold" };
+    private string? _uploadNote;
+    private int _page = 1;
+    private bool _collapseOpen;
+    private int _activeIndex;
+
+    private readonly List<BreadcrumbItem> _crumbs =
+    [
+        new("Home", href: "/"),
+        new("Controls", href: null, disabled: true)
+    ];
+
+    private readonly List<PersonRow> _people =
+    [
+        new("Ada Lovelace", "Engineer"),
+        new("Grace Hopper", "Admiral"),
+        new("Margaret Hamilton", "Scientist")
+    ];
+
+    private Task OnToggleValuesChanged(IEnumerable<string>? values)
+    {
+        _toggleValues = values?.ToHashSet() ?? [];
+        return Task.CompletedTask;
+    }
+
+    private Task<IEnumerable<string>> SearchFruits(string value, CancellationToken token)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return Task.FromResult<IEnumerable<string>>(_fruits);
+
+        return Task.FromResult<IEnumerable<string>>(
+            _fruits.Where(x => x.Contains(value, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    private void OnFilesChanged(InputFileChangeEventArgs args)
+    {
+        _uploadNote = args.FileCount == 0
+            ? null
+            : $"{args.FileCount} file(s) selected (not uploaded in this demo).";
+    }
+
+    private void ShowSnackbar() => Snackbar.Add("Hello from MudSnackbar!", Severity.Success);
+
+    private async Task ShowMessageBox()
+    {
+        await DialogService.ShowMessageBoxAsync("MudDialog", "Message box via IDialogService.");
+    }
+
+    private void OnTreeSelect(string? value)
+    {
+        if (value is not null)
+            Snackbar.Add($"Tree: {value}", Severity.Info, c => c.VisibleStateDuration = 1500);
+    }
+
+    private sealed record PersonRow(string Name, string Role);
+}
