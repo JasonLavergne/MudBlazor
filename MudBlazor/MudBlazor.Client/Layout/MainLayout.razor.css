@@ -1,4 +1,9 @@
-.drawer-body {
+.app-shell {
+    min-height: 100vh;
+}
+
+/* Column layout inside the drawer; MudNavMenu must stay a direct child of MudDrawer for built-in mini MudNavLink styles. */
+.app-shell ::deep(.mud-drawer .mud-drawer-content) {
     display: flex;
     flex-direction: column;
     min-height: 100%;
@@ -12,7 +17,26 @@
     flex: 1 1 auto;
 }
 
+.drawer-divider {
+    flex: 0 0 auto;
+}
+
 .drawer-user {
     flex: 0 0 auto;
     margin-top: auto;
+}
+
+/* Mini strip: built-in rules target .mud-navmenu directly under .mud-drawer-content; header/footer we align ourselves. */
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-header .mud-stack),
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-user-stack) {
+    justify-content: center;
+}
+
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-header-title),
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-user-name) {
+    display: none;
+}
+
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-user) {
+    padding-inline: 8px !important;
 }

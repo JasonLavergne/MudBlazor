@@ -1,5 +1,6 @@
 @inherits LayoutComponentBase
 
+<div class="app-shell">
 <MudLayout>
     <MudAppBar Elevation="1">
         <MudIconButton Icon="@Icons.Material.Filled.Menu"
@@ -14,37 +15,37 @@
                ClipMode="DrawerClipMode.Always"
                Elevation="2"
                Variant="DrawerVariant.Mini"
-               Breakpoint="Breakpoint.Md">
-        <div class="drawer-body">
-            <MudDrawerHeader Class="drawer-header">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                    <MudIcon Icon="@Icons.Custom.Brands.MudBlazor" Color="Color.Primary" Size="Size.Large" Title="Logo" />
-                    <MudText Typo="Typo.subtitle1" Class="mud-primary-text">Sample App</MudText>
-                </MudStack>
-            </MudDrawerHeader>
+               OpenMiniOnHover="true"
+               Breakpoint="Breakpoint.None">
+        <MudDrawerHeader Class="drawer-header">
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                <MudIcon Icon="@Icons.Custom.Brands.MudBlazor" Color="Color.Primary" Size="Size.Large" Title="Logo" />
+                <MudText Typo="Typo.subtitle1" Class="mud-primary-text drawer-header-title">Sample App</MudText>
+            </MudStack>
+        </MudDrawerHeader>
 
-            <MudNavMenu Class="drawer-nav" Dense="true">
-                <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
-                <MudNavLink Href="counter" Icon="@Icons.Material.Filled.Add">Counter</MudNavLink>
-                <MudNavLink Href="weather" Icon="@Icons.Material.Filled.Cloud">Weather</MudNavLink>
-                <MudNavLink Href="about" Icon="@Icons.Material.Filled.Info">About</MudNavLink>
-            </MudNavMenu>
+        <MudNavMenu Class="drawer-nav" Dense="true">
+            <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
+            <MudNavLink Href="counter" Icon="@Icons.Material.Filled.Add">Counter</MudNavLink>
+            <MudNavLink Href="weather" Icon="@Icons.Material.Filled.Cloud">Weather</MudNavLink>
+            <MudNavLink Href="about" Icon="@Icons.Material.Filled.Info">About</MudNavLink>
+        </MudNavMenu>
 
-            <MudDivider />
-            <div class="drawer-user pa-4">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                    <MudAvatar Size="Size.Medium" Color="Color.Primary">
-                        <MudIcon Icon="@Icons.Material.Filled.Person" />
-                    </MudAvatar>
-                    <MudText Typo="Typo.body1">@UserName</MudText>
-                </MudStack>
-            </div>
+        <MudDivider Class="drawer-divider" />
+        <div class="drawer-user pa-4">
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="drawer-user-stack">
+                <MudAvatar Size="Size.Medium" Color="Color.Primary">
+                    <MudIcon Icon="@Icons.Material.Filled.Person" />
+                </MudAvatar>
+                <MudText Typo="Typo.body1" Class="drawer-user-name">@UserName</MudText>
+            </MudStack>
         </div>
     </MudDrawer>
     <MudMainContent Class="px-4 pb-4">
         @Body
     </MudMainContent>
 </MudLayout>
+</div>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
@@ -53,7 +54,7 @@
 </div>
 
 @code {
-    private bool _drawerOpen = true;
+    private bool _drawerOpen = false;
     private const string UserName = "Jane Doe";
 
     private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
