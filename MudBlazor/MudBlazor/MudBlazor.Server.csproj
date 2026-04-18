@@ -4,6 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MudBlazor.Server</RootNamespace>
+    <AssemblyName>MudBlazor.Server</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
