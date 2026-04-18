@@ -26,9 +26,16 @@
     margin-top: auto;
 }
 
-/* Mini strip: built-in rules target .mud-navmenu directly under .mud-drawer-content; header/footer we align ourselves. */
-.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-header .mud-stack),
-.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-user-stack) {
+/* Mini strip: nav uses MudBlazor built-ins; header default padding (12px 24px) breaks a ~56px rail — reset and center like nav icons. */
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .mud-drawer-header.drawer-header) {
+    padding: 12px 0;
+    justify-content: center;
+    align-items: center;
+    min-height: unset;
+}
+
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .mud-drawer-header .mud-stack) {
+    width: 100%;
     justify-content: center;
 }
 
@@ -38,5 +45,12 @@
 }
 
 .app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-user) {
-    padding-inline: 8px !important;
+    padding: 12px 0 !important;
+    display: flex;
+    justify-content: center;
+}
+
+.app-shell ::deep(.mud-drawer--closed.mud-drawer-mini .drawer-user-stack) {
+    width: 100%;
+    justify-content: center;
 }
